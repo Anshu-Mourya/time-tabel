@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOps Learning Roadmap</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --accent: #00f5a0;
+    --accent2: #00d9f5;
+    --accent3: #f5a000;
+    --text: #e8e8f0;
+    --muted: #6b6b88;
+    --done: #1a2e1a;
+    --done-border: #2a5a2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    min-height: 100vh;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* Animated grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,245,160,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,160,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .header .tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 12px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+
+  .header p {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  .deadline-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,160,0,0.1);
+    border: 1px solid var(--accent3);
+    color: var(--accent3);
+    padding: 8px 20px;
+    font-size: 13px;
+    margin-top: 16px;
+    letter-spacing: 1px;
+  }
+
+  .deadline-badge::before {
+    content: '⏳';
+  }
+
+  /* Progress bar */
+  .progress-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    width: 0%;
+    transition: width 1.2s ease;
+    position: relative;
+  }
+
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -3px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent2);
+    box-shadow: 0 0 10px var(--accent2);
+  }
+
+  .stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    flex: 1;
+    min-width: 100px;
+    text-align: center;
+    padding: 12px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* Phase blocks */
+  .phase {
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .phase:nth-child(1) { animation-delay: 0.1s; }
+  .phase:nth-child(2) { animation-delay: 0.15s; }
+  .phase:nth-child(3) { animation-delay: 0.2s; }
+  .phase:nth-child(4) { animation-delay: 0.25s; }
+  .phase:nth-child(5) { animation-delay: 0.3s; }
+  .phase:nth-child(6) { animation-delay: 0.35s; }
+  .phase:nth-child(7) { animation-delay: 0.4s; }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--phase-color, var(--accent));
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  .phase-header:hover {
+    background: rgba(255,255,255,0.04);
+  }
+
+  .phase-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--phase-color, var(--accent));
+    letter-spacing: 2px;
+    min-width: 70px;
+  }
+
+  .phase-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    flex: 1;
+  }
+
+  .phase-dates {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .phase-toggle {
+    color: var(--muted);
+    font-size: 12px;
+    transition: transform 0.3s;
+  }
+
+  .phase-toggle.open { transform: rotate(90deg); }
+
+  .phase-body {
+    background: rgba(255,255,255,0.01);
+    border: 1px solid var(--border);
+    border-top: none;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s ease;
+  }
+
+  .phase-body.open {
+    max-height: 1000px;
+  }
+
+  /* Topics */
+  .topic-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+
+  .topic-row:last-child { border-bottom: none; }
+  .topic-row:hover { background: rgba(255,255,255,0.03); }
+
+  .topic-row.completed {
+    background: var(--done);
+    border-bottom-color: var(--done-border);
+    opacity: 0.7;
+  }
+
+  .topic-row.completed .topic-name {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .checkbox {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.2s;
+  }
+
+  .topic-row.completed .checkbox {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+    font-size: 11px;
+  }
+
+  .topic-content {
+    flex: 1;
+  }
+
+  .topic-name {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .topic-sub {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .topic-day {
+    font-size: 10px;
+    color: var(--phase-color, var(--accent));
+    letter-spacing: 1px;
+    text-align: right;
+    min-width: 60px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Emoji icons */
+  .icon {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 48px;
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+
+  .footer span {
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="tag">📋 Learning Roadmap</div>
+    <h1>DevOps<br>Mastery Plan</h1>
+    <p>From Zero → Production-Ready Engineer</p>
+    <div class="deadline-badge">Deadline: May 25, 2026 · 20 Days</div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-section">
+    <div class="progress-header">
+      <span>Overall Progress</span>
+      <span id="pct">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num" id="daysLeft">20</div>
+        <div class="stat-label">Days Left</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="topicsDone">0</div>
+        <div class="stat-label">Completed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Phases</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="topicsTotal">0</div>
+        <div class="stat-label">Total Topics</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phases -->
+  <div id="phases"></div>
+
+  <div class="footer">
+    Click any topic to mark it complete · <span>Stay consistent. Ship it by May 25.</span>
+  </div>
+</div>
+
+<script>
+const phases = [
+  {
+    title: "Linux Fundamentals",
+    icon: "🐧",
+    color: "#00f5a0",
+    days: "May 5–7",
+    topics: [
+      { name: "Linux File System & Navigation", sub: "pwd, ls, cd, mkdir, rm, cp, mv, find", day: "Day 1" },
+      { name: "Users, Permissions & Ownership", sub: "chmod, chown, sudo, groups, /etc/passwd", day: "Day 1" },
+      { name: "Processes & Package Management", sub: "ps, kill, top, apt/yum, systemctl", day: "Day 2" },
+      { name: "Networking & Shell Scripting", sub: "ip, curl, ssh, bash scripts, cron jobs", day: "Day 3" },
+    ]
+  },
+  {
+    title: "Git & GitHub",
+    icon: "🐙",
+    color: "#f5a000",
+    days: "May 8–9",
+    topics: [
+      { name: "Git Core Concepts", sub: "init, clone, add, commit, status, log, diff", day: "Day 4" },
+      { name: "Branching & Merging", sub: "branch, checkout, merge, rebase, stash, tags", day: "Day 4" },
+      { name: "GitHub Workflows", sub: "Pull Requests, Issues, forks, GitHub Actions basics", day: "Day 5" },
+      { name: "Git Best Practices", sub: "Conventional commits, .gitignore, semantic versioning", day: "Day 5" },
+    ]
+  },
+  {
+    title: "DevOps Core Concepts",
+    icon: "⚙️",
+    color: "#00d9f5",
+    days: "May 10–11",
+    topics: [
+      { name: "DevOps Culture & Principles", sub: "SDLC, Agile, Waterfall, DevOps lifecycle", day: "Day 6" },
+      { name: "Infrastructure as Code (IaC)", sub: "Terraform basics, configuration management overview", day: "Day 6" },
+      { name: "Monitoring & Observability", sub: "Logging, metrics, tracing, Prometheus, Grafana", day: "Day 7" },
+      { name: "Cloud Fundamentals", sub: "AWS/GCP/Azure overview, regions, IAM, S3, EC2", day: "Day 7" },
+    ]
+  },
+  {
+    title: "Docker & Containerization",
+    icon: "🐳",
+    color: "#0080ff",
+    days: "May 12–14",
+    topics: [
+      { name: "Docker Architecture", sub: "Images, containers, daemon, Docker Hub, registry", day: "Day 8" },
+      { name: "Dockerfile & Image Building", sub: "FROM, RUN, COPY, EXPOSE, CMD, multi-stage builds", day: "Day 8" },
+      { name: "Docker Compose", sub: "docker-compose.yml, services, volumes, networks", day: "Day 9" },
+      { name: "Container Networking & Storage", sub: "Bridge, host, volumes, bind mounts, secrets", day: "Day 10" },
+    ]
+  },
+  {
+    title: "Kubernetes (K8s)",
+    icon: "☸️",
+    color: "#7c3aed",
+    days: "May 15–18",
+    topics: [
+      { name: "K8s Architecture & Core Objects", sub: "Pods, Nodes, Control Plane, kubectl basics", day: "Day 11" },
+      { name: "Deployments, Services & Ingress", sub: "ReplicaSets, ClusterIP, NodePort, LoadBalancer", day: "Day 12" },
+      { name: "ConfigMaps, Secrets & Volumes", sub: "Persistent Volumes, PVCs, environment config", day: "Day 13" },
+      { name: "Helm & K8s Networking", sub: "Helm charts, namespaces, RBAC, network policies", day: "Day 14" },
+    ]
+  },
+  {
+    title: "CI/CD Pipelines",
+    icon: "🔄",
+    color: "#f5004f",
+    days: "May 19–21",
+    topics: [
+      { name: "CI/CD Concepts", sub: "Continuous Integration, Delivery vs Deployment, pipelines", day: "Day 15" },
+      { name: "GitHub Actions", sub: "Workflows, triggers, jobs, steps, secrets, artifacts", day: "Day 15" },
+      { name: "Jenkins / GitLab CI", sub: "Jenkinsfile, pipeline stages, GitLab CI/CD YAML", day: "Day 16" },
+      { name: "Pipeline Best Practices", sub: "Test automation, Docker builds in CI, rollbacks", day: "Day 16" },
+      { name: "Deployment Strategies", sub: "Blue/Green, Canary, Rolling updates, feature flags", day: "Day 17" },
+    ]
+  },
+  {
+    title: "Networking & Security",
+    icon: "🔐",
+    color: "#00f5c4",
+    days: "May 22–23",
+    topics: [
+      { name: "TCP/IP & DNS Fundamentals", sub: "OSI model, HTTP/HTTPS, DNS resolution, load balancing", day: "Day 18" },
+      { name: "DevSecOps Basics", sub: "OWASP, SAST/DAST, image scanning, secrets management", day: "Day 18" },
+      { name: "SSL/TLS & Firewalls", sub: "Certificates, Let's Encrypt, security groups, VPNs", day: "Day 19" },
+    ]
+  },
+  {
+    title: "Capstone: Full DevOps Project",
+    icon: "🚀",
+    color: "#ffd700",
+    days: "May 24–25",
+    topics: [
+      { name: "Build & Dockerize an App", sub: "Write Dockerfile, docker-compose, push to registry", day: "Day 20" },
+      { name: "Deploy to Kubernetes", sub: "Apply manifests, expose via Ingress, use Helm", day: "Day 20" },
+      { name: "Set Up CI/CD Pipeline", sub: "GitHub Actions: test → build → push → deploy", day: "Day 20" },
+      { name: "Add Monitoring & Review", sub: "Prometheus + Grafana dashboards, final review", day: "Day 20" },
+    ]
+  }
+];
+
+const container = document.getElementById('phases');
+let completed = {};
+
+function save() { localStorage.setItem('devops_done', JSON.stringify(completed)); }
+function load() {
+  try { completed = JSON.parse(localStorage.getItem('devops_done') || '{}'); } catch { completed = {}; }
+}
+
+function updateProgress() {
+  let total = 0, done = 0;
+  phases.forEach((p, pi) => p.topics.forEach((_, ti) => {
+    total++;
+    if (completed[`${pi}-${ti}`]) done++;
+  }));
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('pct').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('topicsDone').textContent = done;
+  document.getElementById('topicsTotal').textContent = total;
+
+  const today = new Date();
+  const deadline = new Date('2026-05-25');
+  const diff = Math.max(0, Math.ceil((deadline - today) / 86400000));
+  document.getElementById('daysLeft').textContent = diff;
+}
+
+function render() {
+  load();
+  container.innerHTML = '';
+  let total = phases.reduce((s, p) => s + p.topics.length, 0);
+
+  phases.forEach((phase, pi) => {
+    const div = document.createElement('div');
+    div.className = 'phase';
+    div.style.setProperty('--phase-color', phase.color);
+
+    div.innerHTML = `
+      <div class="phase-header" onclick="togglePhase(${pi})">
+        <span class="icon">${phase.icon}</span>
+        <span class="phase-num">PHASE ${String(pi+1).padStart(2,'0')}</span>
+        <span class="phase-title">${phase.title}</span>
+        <span class="phase-dates">${phase.days}</span>
+        <span class="phase-toggle" id="toggle-${pi}">▶</span>
+      </div>
+      <div class="phase-body" id="body-${pi}">
+        ${phase.topics.map((t, ti) => `
+          <div class="topic-row ${completed[`${pi}-${ti}`] ? 'completed' : ''}"
+               onclick="toggleTopic(${pi}, ${ti})"
+               style="--phase-color: ${phase.color}">
+            <div class="checkbox">${completed[`${pi}-${ti}`] ? '✓' : ''}</div>
+            <div class="topic-content">
+              <div class="topic-name">${t.name}</div>
+              <div class="topic-sub">${t.sub}</div>
+            </div>
+            <div class="topic-day">${t.day}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    container.appendChild(div);
+  });
+
+  // Open first phase by default
+  setTimeout(() => {
+    document.getElementById('body-0').classList.add('open');
+    document.getElementById('toggle-0').classList.add('open');
+  }, 100);
+
+  updateProgress();
+}
+
+function togglePhase(pi) {
+  const body = document.getElementById(`body-${pi}`);
+  const tog = document.getElementById(`toggle-${pi}`);
+  body.classList.toggle('open');
+  tog.classList.toggle('open');
+}
+
+function toggleTopic(pi, ti) {
+  const key = `${pi}-${ti}`;
+  completed[key] = !completed[key];
+  save();
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
